@@ -1,0 +1,28 @@
+-- CREATE TABLES (SQLite)
+CREATE TABLE IF NOT EXISTS clients (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  email TEXT,
+  city TEXT,
+  region TEXT
+);
+
+CREATE TABLE IF NOT EXISTS produits (
+  id INTEGER PRIMARY KEY,
+  name TEXT,
+  category TEXT,
+  price REAL        -- base price for the service (currency units)
+);
+
+CREATE TABLE IF NOT EXISTS ventes (
+  id INTEGER PRIMARY KEY,
+  client_id INTEGER,
+  produit_id INTEGER,
+  driver_id INTEGER,
+  date TEXT,        -- store as 'YYYY-MM-DD'
+  quantity INTEGER, -- usually 1 for a trip; keep for genericity
+  price REAL,       -- price for the transaction (revenue)
+  region TEXT,
+  FOREIGN KEY(client_id) REFERENCES clients(id),
+  FOREIGN KEY(produit_id) REFERENCES produits(id)
+);
